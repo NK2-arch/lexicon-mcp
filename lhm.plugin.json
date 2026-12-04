@@ -6,6 +6,7 @@
   "author": "Lexicon SEO",
   "authorUrl": "https://github.com/NK2-arch",
   "homepage": "https://lexiconseo.com",
+  "icon": "https://raw.githubusercontent.com/NK2-arch/lexicon-mcp/main/assets/lexicon-logo-1024.png",
   "category": "developer",
   "cloudEndpoint": "https://lexiconseo.com/mcp",
   "tags": [
@@ -236,6 +237,22 @@
           "url": {
             "type": "string",
             "description": "Optional page URL."
+          }
+        },
+        "required": [
+          "report_id"
+        ]
+      }
+    },
+    {
+      "name": "get_next_actions",
+      "description": "Draft next actions already computed from this audit's stored Search Console rows and crawled pages: pages close to page one, title drafts, and internal-link suggestions. Does not call a model, Search Console, or publish anything.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "description": "Audit id."
           }
         },
         "required": [

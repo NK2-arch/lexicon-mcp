@@ -24,7 +24,7 @@ Checked against public docs and Taras visibility research (`/workspace/lexicon-l
 ### 3. Cursor Directory — https://cursor.directory/plugins/new
 
 - **Needs:** public GitHub repo; form auto-scans for `.mcp.json` / `mcp.json`, `skills/*/SKILL.md`, etc.
-- **This repo:** `.mcp.json` (Cursor-shaped URL + `${LEXICON_API_KEY}`), `skills/lexicon-seo/SKILL.md`, plus `.cursor-plugin/plugin.json` for the Cursor Plugin shape.
+- **This repo:** `.mcp.json` (Cursor-shaped URL + `${LEXICON_API_KEY}`), `skills/lexicon-seo/SKILL.md`, plus `.cursor-plugin/plugin.json` for the Cursor Plugin shape. Logo: `assets/lexicon-logo-1024.png`, referenced by relative path as `logo` (the scanner turns that path into a `raw.githubusercontent.com` URL).
 - **Gap:** submit form requires human sign-in; official Cursor Marketplace publish is a separate flow (`cursor.com/marketplace/publish`) and was not required by Taras’s Cursor Directory row.
 - **Auth note:** Agent Plugins 1.0.0 forbids secrets in portable `mcp.json` headers; Cursor Plugins allow `${VAR}` via `variables` in `.cursor-plugin/plugin.json` (`cursor-mcp.json`).
 
@@ -42,13 +42,20 @@ Checked against public docs and Taras visibility research (`/workspace/lexicon-l
 - **Auth gap:** Agent Plugins 1.0.0 says remote headers must not contain credentials and defines no portable credential-reference fields — auth stays **client-managed**. Hermes users must attach Bearer auth in their Hermes MCP client config (not committed here). Confirm the exact Hermes `config.yaml` / UI steps for header auth before the catalog PR.
 - **Not included:** `server.json` for the Official MCP Registry (separate Taras row; Lexicon queue holds it for namespace/DNS/CLI cost). Not required by the five directories above.
 
+### 6. Claude plugin bundle (future — not submitted)
+
+- **Needs:** `.claude-plugin/plugin.json` at the repo root. This repo includes one: `name` `lexicon-seo`, `mcpServers.lexicon` at `https://lexiconseo.com/mcp` (`type: http`, no API key), `skills` `./skills/lexicon-seo/` (that directory holds `SKILL.md`), `author.email` `support@lexiconseo.com`, `icon` `./assets/lexicon-logo-1024.png`.
+- **Auth:** not in the manifest. Users add `Authorization: Bearer` in the client, as in the README. No secrets are committed.
+- **Gap:** Anthropic directory submission is a separate human step.
+
 ## Docs vs Worker source (minor)
 
 Sources: https://lexiconseo.com/docs/mcp/ and `/workspace/lexicon-site/site/src/mcp/tools.ts` (+ `keys.ts` / `plans.ts`).
 
 | Topic | Docs page | Worker source | Draft choice |
 |---|---|---|---|
-| Tool list | 12 tools, short blurbs | Same 12 names; richer descriptions + JSON schemas | Prefer **source** schemas in tables / `lhm.plugin.json` |
+| Tool list | 13 tools, short blurbs | Same 13 names; richer descriptions + JSON schemas | Prefer **source** schemas in `lhm.plugin.json`; README purpose lines follow the docs page |
+| `get_next_actions` | Stored audit: pages close to page one, title drafts, link suggestions. Does not call a model or publish. | `report_id` required. Live text also says the actions are already computed from stored Search Console rows and crawled pages, and that the tool does not call Search Console | README uses the docs sentence plus the Search Console exclusion; `lhm.plugin.json` mirrors `tools/list` |
 | `list_issues` severity | critical, warning, info | Also accepts P0 / P1 / P2 aliases | Document both (source) |
 | `get_report` | “Markdown or JSON” | `format` required enum | Document required `format` |
 | `get_fix` | issue code | Optional `report_id` for affected URLs | Document optional `report_id` |

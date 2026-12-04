@@ -21,6 +21,7 @@ With a **Starter**, **Professional**, or **Business** account, Claude Code, Curs
 - List issues and pull fix steps
 - Recheck one public page for a single issue
 - Read monitoring diffs, citation checks, and content-refresh drafts
+- Draft next actions from a stored audit: pages close to page one, title drafts, and link suggestions (does not call a model or publish)
 
 Tools use the **same monthly audit allowance and page cap** as the Lexicon dashboard. A Free account receives an upgrade error until you move to a paid plan.
 
@@ -128,6 +129,7 @@ If that section is missing, add this to `claude_desktop_config.json` (on macOS: 
 | `extra_citation` | One more citation question after the plan allowance. First call quotes the price; `confirm: true` spends credits. | `report_id` (required), `confirm` (optional) |
 | `refresh_page` | Draft title, meta description, and H1 for one page in a finished audit. Business also drafts one section. Uses one content refresh from the monthly allowance; after that, `confirm: true` spends credits. Does not publish. Same page is not drafted again for 30 days. | `report_id` (required), `url` (required), `confirm` (optional) |
 | `get_refresh` | Read a stored content refresh draft. Does not call the model. Omit `url` to list drafts on the report. | `report_id` (required), `url` (optional) |
+| `get_next_actions` | Draft next actions from the stored audit: pages close to page one, title drafts, and link suggestions. Does not call a model, Search Console, or publish anything. | `report_id` (required) |
 
 Canonical tool descriptions and schemas live on the live server (`tools/list`) and are mirrored in `lhm.plugin.json`.
 
@@ -145,11 +147,12 @@ npx skills add NK2-arch/lexicon-mcp
 
 | File | For |
 |---|---|
-| `lhm.plugin.json` | [LobeHub MCP Market](https://market.lobehub.com/s/publish-mcp) (`cloudEndpoint` + tools) |
+| `lhm.plugin.json` | [LobeHub MCP Market](https://market.lobehub.com/s/publish-mcp) (`cloudEndpoint` + tools; `icon` is the logo URL) |
 | `skills/lexicon-seo/SKILL.md` | [skills.sh](https://www.skills.sh/), [ClawHub](https://clawhub.ai/), Cursor skills |
 | `.mcp.json` / `cursor-mcp.json` | [Cursor Directory](https://cursor.directory/plugins/new) / Cursor Plugin variable wiring |
 | `mcp.json` + `plugin.json` | Agent Plugins / [Hermes Agent](https://hermes-agent.nousresearch.com/) portable package (URL only; auth is client-managed per Agent Plugins 1.0.0) |
-| `.cursor-plugin/plugin.json` | Cursor Plugin manifest (`LEXICON_API_KEY` variable) |
+| `.cursor-plugin/plugin.json` | Cursor Plugin manifest (`LEXICON_API_KEY` variable; `logo` is `assets/lexicon-logo-1024.png`) |
+| `.claude-plugin/plugin.json` | Claude plugin bundle (`https://lexiconseo.com/mcp`, `skills/lexicon-seo/SKILL.md`, support `support@lexiconseo.com`; no secrets) |
 
 See [`LISTING-NOTES.md`](LISTING-NOTES.md) for directory-specific publish steps and gaps.
 
