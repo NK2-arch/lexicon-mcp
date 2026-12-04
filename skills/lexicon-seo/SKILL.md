@@ -1,6 +1,6 @@
 ---
 name: lexicon-seo
-description: Run technical SEO and AI-visibility audits through Lexicon SEO's hosted MCP server (start audits, read reports, list issues, verify page fixes, citations, content refresh drafts). Use when the user asks to audit a site, check indexing or on-page SEO issues, pull Lexicon fix steps, recheck a page, review AI citation readiness, or draft title/meta/H1 refreshes via Lexicon.
+description: Run technical SEO and AI-visibility audits through Lexicon SEO's hosted MCP server (start audits, read reports, list issues, verify page fixes, citations, content refresh drafts, and next-action drafts). Use when the user asks to audit a site, check indexing or on-page SEO issues, pull Lexicon fix steps, recheck a page, review AI citation readiness, draft title/meta/H1 refreshes, or draft next actions from a stored Lexicon audit (pages close to page one, title drafts, and link suggestions).
 metadata:
   author: Lexicon SEO
   version: "1.0.0"
@@ -32,12 +32,13 @@ Canonical docs: https://lexiconseo.com/docs/mcp/
 - User wants to recheck one page after a fix (`verify_fix`)
 - User asks about AI citation / answer-readiness results already stored on a report
 - User wants a draft title, meta description, or H1 refresh from a finished audit
+- User wants next actions from a stored Lexicon audit: pages close to page one, title drafts, or link suggestions (`get_next_actions`)
 
 ## When not to use
 
 - No Lexicon API key / Free plan only (MCP returns an upgrade error)
 - User wants Google Search Console or Bing Webmaster Tools changes Lexicon cannot perform from MCP alone
-- User asks to **publish** content — `refresh_page` drafts only; it does not publish
+- User asks to **publish** content — `refresh_page` and `get_next_actions` draft only; they do not publish
 - Site-wide checks (for example robots.txt policy) via `verify_fix` — use `start_audit` instead
 
 ## Prerequisites
@@ -62,11 +63,13 @@ Rate limits (per key): Starter 30/min, Professional 60/min, Business 120/min.
 7. After the user ships a fix on one URL, **`verify_fix`** with `{ "url": "...", "issue_code": "..." }` (no audit consumed). Refuse site-wide codes; tell the user to run `start_audit`.
 8. Optional: **`get_citations`** / **`extra_citation`** (extra cites quote price first; confirm to spend).
 9. Optional: **`refresh_page`** then **`get_refresh`** for drafts (allowance / confirm; 30-day reuse per page; Business may include one section draft).
+10. Optional: **`get_next_actions`** with `{ "report_id": "<audit-id>" }` for pages close to page one, title drafts, and link suggestions. This reads the stored audit only. It does not call a model, call Search Console, spend credits, or publish.
 
 ## Spending rules
 
 - Never set `confirm: true` unless the user explicitly approved the quoted spend.
 - `start_audit`, `extra_citation`, and `refresh_page` can quote credits after plan allowances.
+- `get_next_actions` does not call a model, call Search Console, or spend credits. It only reads the stored audit.
 - Say clearly when a call would use an audit slot or credits.
 
 ## Reporting rules
