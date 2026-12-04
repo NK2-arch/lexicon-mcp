@@ -6,7 +6,9 @@
     "name": "Lexicon SEO"
   },
   "homepage": "https://lexiconseo.com",
+  "repository": "https://github.com/NK2-arch/lexicon-mcp",
   "license": "MIT",
+  "logo": "assets/lexicon-logo-1024.png",
   "keywords": [
     "seo",
     "mcp",
