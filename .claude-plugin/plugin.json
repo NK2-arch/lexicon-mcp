@@ -1,0 +1,30 @@
+{
+  "name": "lexicon-seo",
+  "displayName": "Lexicon SEO",
+  "version": "1.0.0",
+  "description": "Hosted Lexicon SEO MCP server for technical SEO and AI-visibility audits. Words matter.",
+  "author": {
+    "name": "Lexicon SEO",
+    "email": "support@lexiconseo.com",
+    "url": "https://lexiconseo.com"
+  },
+  "homepage": "https://lexiconseo.com",
+  "repository": "https://github.com/NK2-arch/lexicon-mcp",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "mcp",
+    "audit",
+    "ai-visibility",
+    "lexicon"
+  ],
+  "icon": "./assets/lexicon-logo-1024.png",
+  "documentationUrl": "https://lexiconseo.com/docs/mcp/",
+  "skills": "./skills/lexicon-seo/",
+  "mcpServers": {
+    "lexicon": {
+      "type": "http",
+      "url": "https://lexiconseo.com/mcp"
+    }
+  }
+}
