@@ -3,7 +3,10 @@
   "mcpServers": {
     "lexicon": {
       "type": "streamable-http",
-      "url": "https://lexiconseo.com/mcp"
+      "url": "https://lexiconseo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LEXICON_API_KEY}"
+      }
     }
   }
 }
