@@ -5,17 +5,6 @@ metadata:
   author: Lexicon SEO
   version: "1.0.0"
   homepage: https://lexiconseo.com
-  openclaw:
-    homepage: https://lexiconseo.com/docs/mcp/
-    emoji: "📗"
-    requires:
-      env:
-        - LEXICON_API_KEY
-    primaryEnv: LEXICON_API_KEY
-    envVars:
-      - name: LEXICON_API_KEY
-        required: true
-        description: Bearer API key from the Lexicon dashboard (Starter, Professional, or Business). Create at https://lexiconseo.com/app/settings/
 compatibility: Requires a paid Lexicon SEO account, network access to https://lexiconseo.com/mcp, and an MCP client configured with Authorization Bearer (Claude Code, Cursor, Claude Desktop, or equivalent).
 ---
 
@@ -47,6 +36,23 @@ Canonical docs: https://lexiconseo.com/docs/mcp/
 2. API key from Settings — https://lexiconseo.com/login/?next=/app/settings/ (shown once; Lexicon stores a hash)
 3. MCP client pointed at `https://lexiconseo.com/mcp` with `Authorization: Bearer <key>`
 4. Never print, log, or commit the API key
+
+### OpenClaw / ClawHub runtime metadata
+
+Hermes needs flat metadata, and ClawHub expects this at metadata.openclaw.
+
+```yaml
+homepage: https://lexiconseo.com/docs/mcp/
+emoji: "📗"
+requires:
+  env:
+    - LEXICON_API_KEY
+primaryEnv: LEXICON_API_KEY
+envVars:
+  - name: LEXICON_API_KEY
+    required: true
+    description: Bearer API key from the Lexicon dashboard (Starter, Professional, or Business). Create at https://lexiconseo.com/app/settings/
+```
 
 Rate limits (per key): Starter 30/min, Professional 60/min, Business 120/min.
 

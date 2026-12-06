@@ -113,6 +113,16 @@ If that section is missing, add this to `claude_desktop_config.json` (on macOS: 
 }
 ```
 
+### Hermes Agent
+
+Put `LEXICON_API_KEY` in `~/.hermes/.env` (it stays on your machine, so don't commit it):
+
+```
+LEXICON_API_KEY=YOUR_API_KEY
+```
+
+The portable `mcp.json` sends `Authorization: Bearer ${LEXICON_API_KEY}`. Hermes fills the variable from your profile secrets and fails closed if it's unset.
+
 ## Tools
 
 | Tool | Purpose | Parameters |
@@ -150,7 +160,7 @@ npx skills add NK2-arch/lexicon-mcp
 | `lhm.plugin.json` | [LobeHub MCP Market](https://market.lobehub.com/s/publish-mcp) (`cloudEndpoint` + tools; `icon` is the logo URL) |
 | `skills/lexicon-seo/SKILL.md` | [skills.sh](https://www.skills.sh/), [ClawHub](https://clawhub.ai/), Cursor skills |
 | `.mcp.json` / `cursor-mcp.json` | [Cursor Directory](https://cursor.directory/plugins/new) / Cursor Plugin variable wiring |
-| `mcp.json` + `plugin.json` | Agent Plugins / [Hermes Agent](https://hermes-agent.nousresearch.com/) portable package (URL only; auth is client-managed per Agent Plugins 1.0.0) |
+| `mcp.json` + `plugin.json` | Agent Plugins / [Hermes Agent](https://hermes-agent.nousresearch.com/) portable package (`mcp.json` includes `Authorization: Bearer ${LEXICON_API_KEY}` as a variable reference, not an embedded key; set `LEXICON_API_KEY` in `~/.hermes/.env`) |
 | `.cursor-plugin/plugin.json` | Cursor Plugin manifest (`LEXICON_API_KEY` variable; `logo` is `assets/lexicon-logo-1024.png`) |
 | `.claude-plugin/plugin.json` | Claude plugin bundle (`https://lexiconseo.com/mcp`, `skills/lexicon-seo/SKILL.md`, support `support@lexiconseo.com`; no secrets) |
 
