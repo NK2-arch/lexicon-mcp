@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lexicon": {
+      "type": "http",
+      "url": "https://lexiconseo.com/mcp",
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

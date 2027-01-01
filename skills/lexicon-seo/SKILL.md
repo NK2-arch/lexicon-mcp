@@ -3,9 +3,9 @@ name: lexicon-seo
 description: Run technical SEO and AI-visibility audits through Lexicon SEO's hosted MCP server (start audits, read reports, list issues, verify page fixes, citations, content refresh drafts, and next-action drafts). Use when the user asks to audit a site, check indexing or on-page SEO issues, pull Lexicon fix steps, recheck a page, review AI citation readiness, draft title/meta/H1 refreshes, or draft next actions from a stored Lexicon audit (pages close to page one, title drafts, and link suggestions).
 metadata:
   author: Lexicon SEO
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://lexiconseo.com
-compatibility: Requires a paid Lexicon SEO account, network access to https://lexiconseo.com/mcp, and an MCP client configured with Authorization Bearer (Claude Code, Cursor, Claude Desktop, or equivalent).
+compatibility: Requires a paid Lexicon SEO account, network access to https://lexiconseo.com/mcp, and an MCP client connected with OAuth 2.0 or an API key.
 ---
 
 # Lexicon SEO
@@ -25,17 +25,18 @@ Canonical docs: https://lexiconseo.com/docs/mcp/
 
 ## When not to use
 
-- No Lexicon API key / Free plan only (MCP returns an upgrade error)
+- User hasn't connected Lexicon / Free plan only (MCP needs a paid plan)
 - User wants Google Search Console or Bing Webmaster Tools changes Lexicon cannot perform from MCP alone
 - User asks to **publish** content — `refresh_page` and `get_next_actions` draft only; they do not publish
-- Site-wide checks (for example robots.txt policy) via `verify_fix` — use `start_audit` instead
+- Site-wide checks (for example robots.txt policy) via `verify_fix` — ask the user before running a new audit with `start_audit`
 
 ## Prerequisites
 
-1. Paid Lexicon plan: Starter, Professional, or Business — https://lexiconseo.com/pricing/
-2. API key from Settings — https://lexiconseo.com/login/?next=/app/settings/ (shown once; Lexicon stores a hash)
-3. MCP client pointed at `https://lexiconseo.com/mcp` with `Authorization: Bearer <key>`
-4. Never print, log, or commit the API key
+1. A paid Lexicon plan — https://lexiconseo.com/pricing/
+2. MCP client pointed at `https://lexiconseo.com/mcp`, signed in with OAuth 2.0 or configured with an API key
+3. Never print, log, or commit credentials
+
+The agent kit also has focused skills, when installed: `lexicon-site-audit`, `lexicon-ai-readiness`, `lexicon-recheck-fixes`, and `lexicon-weekly-monitoring`.
 
 ### OpenClaw / ClawHub runtime metadata
 
@@ -51,10 +52,10 @@ primaryEnv: LEXICON_API_KEY
 envVars:
   - name: LEXICON_API_KEY
     required: true
-    description: Bearer API key from the Lexicon dashboard (Starter, Professional, or Business). Create at https://lexiconseo.com/app/settings/
+    description: Bearer API key from the Lexicon dashboard (a paid plan). Create at https://lexiconseo.com/app/settings/
 ```
 
-Rate limits (per key): Starter 30/min, Professional 60/min, Business 120/min.
+If Lexicon rate-limits a request, wait before retrying.
 
 ## Typical workflow
 
@@ -62,11 +63,11 @@ Rate limits (per key): Starter 30/min, Professional 60/min, Business 120/min.
 2. **`start_audit`** with `{ "url": "https://example.com" }`.
    - Uses one audit from the monthly allowance.
    - If the tool quotes credits, show the quote and only call again with `"confirm": true` after the user agrees.
-3. Poll **`get_audit_status`** with `{ "id": "<audit-id>" }` until status is no longer running.
+3. Poll **`get_audit_status`** with `{ "id": "<audit-id>" }`, waiting between checks, until the audit is no longer running. If it takes too long, stop and give the user the audit ID.
 4. **`get_report`** with `{ "id": "<audit-id>", "format": "markdown" }` (or `"json"`).
 5. **`list_issues`** with `{ "report_id": "<audit-id>" }` — optional `severity`: `critical` / `warning` / `info` (or `P0` / `P1` / `P2`).
 6. **`get_fix`** with `{ "issue": "<code>", "report_id": "<audit-id>" }` for steps.
-7. After the user ships a fix on one URL, **`verify_fix`** with `{ "url": "...", "issue_code": "..." }` (no audit consumed). Refuse site-wide codes; tell the user to run `start_audit`.
+7. After the user ships a fix on one URL, **`verify_fix`** with `{ "url": "...", "issue_code": "..." }` (no audit consumed). For site-wide codes, ask the user whether to run `start_audit`.
 8. Optional: **`get_citations`** / **`extra_citation`** (extra cites quote price first; confirm to spend).
 9. Optional: **`refresh_page`** then **`get_refresh`** for drafts (allowance / confirm; 30-day reuse per page; Business may include one section draft).
 10. Optional: **`get_next_actions`** with `{ "report_id": "<audit-id>" }` for pages close to page one, title drafts, and link suggestions. This reads the stored audit only. It does not call a model, call Search Console, spend credits, or publish.
