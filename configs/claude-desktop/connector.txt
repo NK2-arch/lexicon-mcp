@@ -1,0 +1,4 @@
+Name: Lexicon SEO
+Remote MCP server URL: https://lexiconseo.com/mcp
+Sign-in method: OAuth
+OAuth client: Automatic registration (DCR)

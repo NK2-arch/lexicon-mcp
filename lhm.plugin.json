@@ -19,7 +19,7 @@
   "tools": [
     {
       "name": "list_sites",
-      "description": "List this account's saved monitoring sites and the sites it has audited.",
+      "description": "List this account's saved monitoring sites and the sites it has audited. Each site includes competitors: the up to 3 competitors currently entered for it (name and, when given, domain). Read-only.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -38,6 +38,14 @@
           "confirm": {
             "type": "boolean",
             "description": "Required only after the monthly allowance. True spends the quoted credits."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "full",
+              "quick"
+            ],
+            "description": "full crawl (default) or quick scan. Invalid values use full. Quick scan caps the crawl at 50 pages."
           }
         },
         "required": [
@@ -63,7 +71,7 @@
     },
     {
       "name": "get_report",
-      "description": "The stored audit report as Markdown (the same export as the dashboard) or JSON.",
+      "description": "The stored audit report as Markdown (the same export as the dashboard) or JSON. In JSON, aiCitation.competitors is the competitor list the audit ran with, and each answer has competitorQuestion. searchConsole.generativeAi is Google Search Console performance for AI Overviews and AI Mode: clicks, impressions, click-through rate, share of Search clicks and impressions, and top pages. It has no average position and no query breakdown. searchConsole.botClicks lists pages flagged for possible bot clicks, the signals and numbers, and Search clicks excluding those pages. pages stays the raw Search Console rows. The check is a heuristic. searchConsole.platformProfiles lists verified YouTube, Instagram, TikTok, and X profiles this Google account can access, with Search, Discover, and AI Search clicks, impressions, and click-through rate, plus a total across the website and those profiles. pageOneLowClicks lists query and page rows already on page one whose click-through rate is under Lexicon's conservative heuristic floor. Estimated missed clicks are an estimate. contentPruning lists pages to merge, redirect, improve, or consider removing. It does not delete pages or promise a gain. Thresholds are Lexicon heuristics. backlinks is not_measured. backlinkGap is the compact Bing CSV snapshot saved for that site, when one exists: gap count, shared gaps, AI-cited gap hosts, and the latest diff counts. It does not include a domain authority score.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -165,7 +173,7 @@
     },
     {
       "name": "get_citations",
-      "description": "Citation questions and answer-readiness checks stored on a report. This does not run a new search.",
+      "description": "Citation questions and answer-readiness checks stored on a report. aiCitation.competitors is the competitor list the audit ran with (empty when none were entered), each answer has competitorQuestion true when its question names one of them, and a cited page or host on a competitor's domain is labelled \"Your competitor\". This does not run a new search.",
       "inputSchema": {
         "type": "object",
         "properties": {
