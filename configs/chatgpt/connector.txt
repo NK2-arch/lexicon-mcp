@@ -1,0 +1,3 @@
+Name: Lexicon SEO
+Server URL: https://lexiconseo.com/mcp
+Authentication: OAuth

@@ -20,7 +20,7 @@
   ],
   "icon": "./assets/lexicon-logo-1024.png",
   "documentationUrl": "https://lexiconseo.com/docs/mcp/",
-  "skills": "./skills/lexicon-seo/",
+  "skills": "./skills/",
   "mcpServers": {
     "lexicon": {
       "type": "http",
